@@ -1,0 +1,125 @@
+From 5644cd99d319ab90026e2fd9b60a4119754fce08 Mon Sep 17 00:00:00 2001
+From: Jan Wilhelm <wilhelmjan@web.de>
+Date: Fri, 11 Dec 2026 18:05:58 +0100
+Subject: [PATCH] Fix "G vector not found" for NON_LOCAL CUTOFF with odd grid
+ sizes
+
+Runs with a nonlocal van der Waals functional, NON_LOCAL CUTOFF and 2 or more MPI ranks could stop with "G vector not found": pre_tag in pw_grids.F converted the (y,z) column indices of the reference grid to frequencies correctly only for an even number of grid points, so for an odd number the columns at the edge of the grid were given to the wrong rank. The conversion is now right for odd and even numbers, and a regtest with NON_LOCAL CUTOFF is added.
+---
+ src/pw/pw_grids.F                             |  6 +-
+ .../Ar_energy_nonlocal_cutoff.inp             | 60 +++++++++++++++++++
+ tests/QS/regtest-rVV10/TEST_FILES.toml        | 17 +++---
+ 3 files changed, 72 insertions(+), 11 deletions(-)
+ create mode 100644 tests/QS/regtest-rVV10/Ar_energy_nonlocal_cutoff.inp
+
+diff --git a/src/pw/pw_grids.F b/src/pw/pw_grids.F
+index 8c6cfdd205..18f4254d45 100644
+--- a/src/pw/pw_grids.F
++++ b/src/pw/pw_grids.F
+@@ -1210,11 +1210,11 @@ CONTAINS
+       DO ip = 0, ref_grid%para%group%num_pe - 1
+          DO ig = 1, ref_grid%para%nyzray(ip)
+             ! go from mapped coordinates to original coordinates
+-            ! 1, 2, ..., n-1, n -> 0, 1, ..., (n/2)-1, -(n/2), -(n/2)+1, ..., -2, -1
++            ! 1, 2, ..., n -> 0, 1, ..., (n-1)/2, -(n/2), ..., -2, -1 (n odd or even)
+             y = ref_grid%para%yzp(1, ig, ip) - 1
+-            IF (y >= ny/2) y = y - ny
++            IF (y >= (ny + 1)/2) y = y - ny
+             z = ref_grid%para%yzp(2, ig, ip) - 1
+-            IF (z >= nz/2) z = z - nz
++            IF (z >= (nz + 1)/2) z = z - nz
+             ! check if this is inside the realm of the new grid
+             IF (y < lby .OR. y > uby .OR. z < lbz .OR. z > ubz) CYCLE
+             ! go to shifted coordinates
+diff --git a/tests/QS/regtest-rVV10/Ar_energy_nonlocal_cutoff.inp b/tests/QS/regtest-rVV10/Ar_energy_nonlocal_cutoff.inp
+new file mode 100644
+index 0000000000..de54b3355c
+--- /dev/null
++++ b/tests/QS/regtest-rVV10/Ar_energy_nonlocal_cutoff.inp
+@@ -0,0 +1,60 @@
++&GLOBAL
++  PRINT_LEVEL LOW
++  PROJECT argon_nonlocal_cutoff
++  RUN_TYPE ENERGY
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD QS
++  &DFT
++    BASIS_SET_FILE_NAME BASIS_MOLOPT
++    POTENTIAL_FILE_NAME POTENTIAL
++    &MGRID
++      CUTOFF 180
++    &END MGRID
++    &QS
++      METHOD GPW
++    &END QS
++    &SCF
++      EPS_SCF 1.0e-6
++      IGNORE_CONVERGENCE_FAILURE
++      MAX_SCF 20
++      SCF_GUESS ATOMIC
++    &END SCF
++    &XC
++      &VDW_POTENTIAL
++        DISPERSION_FUNCTIONAL NON_LOCAL
++        &NON_LOCAL
++          CUTOFF 250
++          KERNEL_FILE_NAME rVV10_kernel_table.dat
++          PARAMETERS 6.3 0.0093
++          TYPE RVV10
++          VERBOSE_OUTPUT F
++        &END NON_LOCAL
++      &END VDW_POTENTIAL
++      &XC_FUNCTIONAL
++        &GGA_C_PBE
++        &END GGA_C_PBE
++        &GGA_X_RPW86
++        &END GGA_X_RPW86
++      &END XC_FUNCTIONAL
++    &END XC
++  &END DFT
++  &SUBSYS
++    &CELL
++      ABC 5.31 5.31 5.31
++      ALPHA_BETA_GAMMA 90 90 90
++    &END CELL
++    &COORD
++      SCALED .TRUE.
++      Ar 0.1 0.0 0.0
++      Ar 0.5 0.5 0.0
++      Ar 0.5 0.0 0.5
++      Ar 0.0 0.5 0.5
++    &END COORD
++    &KIND Ar
++      BASIS_SET DZVP-MOLOPT-SR-GTH-q8
++      POTENTIAL GTH-PADE-q8
++    &END KIND
++  &END SUBSYS
++&END FORCE_EVAL
+diff --git a/tests/QS/regtest-rVV10/TEST_FILES.toml b/tests/QS/regtest-rVV10/TEST_FILES.toml
+index d81dbe7e54..4b66732b1b 100644
+--- a/tests/QS/regtest-rVV10/TEST_FILES.toml
++++ b/tests/QS/regtest-rVV10/TEST_FILES.toml
+@@ -1,9 +1,10 @@
+-"Ar_energy.inp"   = [{matcher = "E_total", tol = 4e-13, ref = -84.67568954586226}]
+-"Ar_force.inp"    = []
+-"Ar_stress.inp"   = [{matcher = "M031", tol = 1.0e-10, ref = 1.88224749602E+04}]
+-"Ar_polar.inp"    = []
+-"h2o_nlcc.inp"    = []
+-"h2o_polar.inp"   = []
+-"h2o_dcdft-1.inp" = []
+-"h2o_dcdft-2.inp" = []
++"Ar_energy.inp"                 = [{matcher = "E_total", tol = 4e-13, ref = -84.67568954586226}]
++"Ar_energy_nonlocal_cutoff.inp" = [{matcher = "E_total", tol = 4e-13, ref = -84.67563728930023}]
++"Ar_force.inp"                  = []
++"Ar_stress.inp"                 = [{matcher = "M031", tol = 1.0e-10, ref = 1.88224749602E+04}]
++"Ar_polar.inp"                  = []
++"h2o_nlcc.inp"                  = []
++"h2o_polar.inp"                 = []
++"h2o_dcdft-1.inp"               = []
++"h2o_dcdft-2.inp"               = []
+ #EOF
+-- 
+2.43.0
+

@@ -1,0 +1,98 @@
+master  r1 Ar_5.31_5.31_5.31_c100     grid                                 -84.675689545863122
+cutoff  r1 Ar_5.31_5.31_5.31_c100     grid                                 -84.675689545863122
+master  r2 Ar_5.31_5.31_5.31_c100     grid                                 -84.675689545863136
+cutoff  r2 Ar_5.31_5.31_5.31_c100     grid                                 -84.675689545863136
+master  r3 Ar_5.31_5.31_5.31_c100     grid                                 -84.675689545863122
+cutoff  r3 Ar_5.31_5.31_5.31_c100     grid                                 -84.675689545863122
+master  r4 Ar_5.31_5.31_5.31_c100     grid                                 -84.675689545863122
+cutoff  r4 Ar_5.31_5.31_5.31_c100     grid                                 -84.675689545863122
+master  r1 Ar_5.31_5.31_5.31_c150     grid                                 -84.675632328219265
+cutoff  r1 Ar_5.31_5.31_5.31_c150     grid                                 -84.675632328219265
+master  r2 Ar_5.31_5.31_5.31_c150     grid                                 -84.675632328219251
+cutoff  r2 Ar_5.31_5.31_5.31_c150     grid                                 -84.675632328219251
+master  r3 Ar_5.31_5.31_5.31_c150     grid                                 -84.675632328219237
+cutoff  r3 Ar_5.31_5.31_5.31_c150     grid                                 -84.675632328219237
+master  r4 Ar_5.31_5.31_5.31_c150     grid                                 -84.675632328219251
+cutoff  r4 Ar_5.31_5.31_5.31_c150     grid                                 -84.675632328219251
+master  r1 Ar_5.31_5.31_5.31_c250     grid                                 -84.675637289300212
+cutoff  r1 Ar_5.31_5.31_5.31_c250     grid                                 -84.675637289300212
+master  r2 Ar_5.31_5.31_5.31_c250     grid              G vector not found 
+cutoff  r2 Ar_5.31_5.31_5.31_c250     grid                                 -84.675637289300226
+master  r3 Ar_5.31_5.31_5.31_c250     grid              G vector not found 
+cutoff  r3 Ar_5.31_5.31_5.31_c250     grid                                 -84.675637289300212
+master  r4 Ar_5.31_5.31_5.31_c250     grid              G vector not found 
+cutoff  r4 Ar_5.31_5.31_5.31_c250     grid                                 -84.675637289300241
+master  r1 Ar_4.90_5.31_5.52_c100     grid                                 -84.669925923170510
+cutoff  r1 Ar_4.90_5.31_5.52_c100     grid                                 -84.669925923170510
+master  r2 Ar_4.90_5.31_5.52_c100     grid                                 -84.669925923170524
+cutoff  r2 Ar_4.90_5.31_5.52_c100     grid                                 -84.669925923170524
+master  r3 Ar_4.90_5.31_5.52_c100     grid                                 -84.669925923170510
+cutoff  r3 Ar_4.90_5.31_5.52_c100     grid                                 -84.669925923170510
+master  r4 Ar_4.90_5.31_5.52_c100     grid                                 -84.669925923170510
+cutoff  r4 Ar_4.90_5.31_5.52_c100     grid                                 -84.669925923170510
+master  r1 Ar_4.90_5.31_5.52_c150     grid                                 -84.669885106639924
+cutoff  r1 Ar_4.90_5.31_5.52_c150     grid                                 -84.669885106639924
+master  r2 Ar_4.90_5.31_5.52_c150     grid              G vector not found 
+cutoff  r2 Ar_4.90_5.31_5.52_c150     grid                                 -84.669885106639896
+master  r3 Ar_4.90_5.31_5.52_c150     grid              G vector not found 
+cutoff  r3 Ar_4.90_5.31_5.52_c150     grid                                 -84.669885106639924
+master  r4 Ar_4.90_5.31_5.52_c150     grid              G vector not found 
+cutoff  r4 Ar_4.90_5.31_5.52_c150     grid                                 -84.669885106639924
+master  r1 Ar_4.90_5.31_5.52_c250     grid                                 -84.669888367266950
+cutoff  r1 Ar_4.90_5.31_5.52_c250     grid                                 -84.669888367266950
+master  r2 Ar_4.90_5.31_5.52_c250     grid              G vector not found 
+cutoff  r2 Ar_4.90_5.31_5.52_c250     grid                                 -84.669888367266964
+master  r3 Ar_4.90_5.31_5.52_c250     grid              G vector not found 
+cutoff  r3 Ar_4.90_5.31_5.52_c250     grid                                 -84.669888367266978
+master  r4 Ar_4.90_5.31_5.52_c250     grid              G vector not found 
+cutoff  r4 Ar_4.90_5.31_5.52_c250     grid                                 -84.669888367266950
+master  r1 Ar_5.31_5.31_5.52_c100     grid                                 -84.677720527997465
+cutoff  r1 Ar_5.31_5.31_5.52_c100     grid                                 -84.677720527997465
+master  r2 Ar_5.31_5.31_5.52_c100     grid                                 -84.677720527997465
+cutoff  r2 Ar_5.31_5.31_5.52_c100     grid                                 -84.677720527997465
+master  r3 Ar_5.31_5.31_5.52_c100     grid                                 -84.677720527997465
+cutoff  r3 Ar_5.31_5.31_5.52_c100     grid                                 -84.677720527997465
+master  r4 Ar_5.31_5.31_5.52_c100     grid                                 -84.677720527997465
+cutoff  r4 Ar_5.31_5.31_5.52_c100     grid                                 -84.677720527997465
+master  r1 Ar_5.31_5.31_5.52_c150     grid                                 -84.677675967298214
+cutoff  r1 Ar_5.31_5.31_5.52_c150     grid                                 -84.677675967298214
+master  r2 Ar_5.31_5.31_5.52_c150     grid              G vector not found 
+cutoff  r2 Ar_5.31_5.31_5.52_c150     grid                                 -84.677675967298214
+master  r3 Ar_5.31_5.31_5.52_c150     grid              G vector not found 
+cutoff  r3 Ar_5.31_5.31_5.52_c150     grid                                 -84.677675967298214
+master  r4 Ar_5.31_5.31_5.52_c150     grid              G vector not found 
+cutoff  r4 Ar_5.31_5.31_5.52_c150     grid                                 -84.677675967298228
+master  r1 Ar_5.31_5.31_5.52_c250     grid                                 -84.677678749018185
+cutoff  r1 Ar_5.31_5.31_5.52_c250     grid                                 -84.677678749018185
+master  r2 Ar_5.31_5.31_5.52_c250     grid              G vector not found 
+cutoff  r2 Ar_5.31_5.31_5.52_c250     grid                                 -84.677678749018199
+master  r3 Ar_5.31_5.31_5.52_c250     grid              G vector not found 
+cutoff  r3 Ar_5.31_5.31_5.52_c250     grid                                 -84.677678749018213
+master  r4 Ar_5.31_5.31_5.52_c250     grid              G vector not found 
+cutoff  r4 Ar_5.31_5.31_5.52_c250     grid                                 -84.677678749018199
+master  r1 Ar_4.90_4.90_4.90_c100     grid                                 -84.647871688811719
+cutoff  r1 Ar_4.90_4.90_4.90_c100     grid                                 -84.647871688811719
+master  r2 Ar_4.90_4.90_4.90_c100     grid                                 -84.647871688811762
+cutoff  r2 Ar_4.90_4.90_4.90_c100     grid                                 -84.647871688811762
+master  r3 Ar_4.90_4.90_4.90_c100     grid                                 -84.647871688811719
+cutoff  r3 Ar_4.90_4.90_4.90_c100     grid                                 -84.647871688811733
+master  r4 Ar_4.90_4.90_4.90_c100     grid                                 -84.647871688811733
+cutoff  r4 Ar_4.90_4.90_4.90_c100     grid                                 -84.647871688811733
+master  r1 Ar_4.90_4.90_4.90_c150     grid                                 -84.647826645089410
+cutoff  r1 Ar_4.90_4.90_4.90_c150     grid                                 -84.647826645089410
+master  r2 Ar_4.90_4.90_4.90_c150     grid                                 -84.647826645089367
+cutoff  r2 Ar_4.90_4.90_4.90_c150     grid                                 -84.647826645089367
+master  r3 Ar_4.90_4.90_4.90_c150     grid                                 -84.647826645089381
+cutoff  r3 Ar_4.90_4.90_4.90_c150     grid                                 -84.647826645089381
+master  r4 Ar_4.90_4.90_4.90_c150     grid                                 -84.647826645089381
+cutoff  r4 Ar_4.90_4.90_4.90_c150     grid                                 -84.647826645089381
+master  r1 Ar_4.90_4.90_4.90_c250     grid                                 -84.647832017595334
+cutoff  r1 Ar_4.90_4.90_4.90_c250     grid                                 -84.647832017595334
+master  r2 Ar_4.90_4.90_4.90_c250     grid                                 -84.647832017595334
+cutoff  r2 Ar_4.90_4.90_4.90_c250     grid                                 -84.647832017595334
+master  r3 Ar_4.90_4.90_4.90_c250     grid                                 -84.647832017595334
+cutoff  r3 Ar_4.90_4.90_4.90_c250     grid                                 -84.647832017595334
+master  r4 Ar_4.90_4.90_4.90_c250     grid                                 -84.647832017595363
+cutoff  r4 Ar_4.90_4.90_4.90_c250     grid                                 -84.647832017595363
+
+[exited with code 0]

@@ -1,0 +1,81 @@
+&GLOBAL
+  PROJECT sp
+  PRINT_LEVEL MEDIUM
+  RUN_TYPE ENERGY
+&END GLOBAL
+&FORCE_EVAL
+  &DFT
+    BASIS_SET_FILE_NAME BASIS_MOLOPT_UZH
+    POTENTIAL_FILE_NAME POTENTIAL_UZH
+    &KPOINTS
+      SCHEME MONKHORST-PACK 5 5 5
+      PARALLEL_GROUP_SIZE -1
+    &END KPOINTS
+    &MGRID
+      CUTOFF 500
+      REL_CUTOFF 60
+    &END MGRID
+    &QS
+      METHOD GPW
+      EPS_DEFAULT 1.0E-14
+    &END QS
+    &SCF
+      EPS_SCF 1.0E-07
+      MAX_SCF 300
+      &MIXING
+        METHOD BROYDEN_MIXING
+        ALPHA 0.2
+        BETA 0.5
+        NBUFFER 32
+      &END MIXING
+      &PRINT
+        &RESTART OFF
+        &END RESTART
+      &END PRINT
+    &END SCF
+    &XC
+      &XC_FUNCTIONAL
+        &GGA_X_OPTB88_VDW
+        &END GGA_X_OPTB88_VDW
+        &LDA_C_PW
+        &END LDA_C_PW
+      &END XC_FUNCTIONAL
+      &VDW_POTENTIAL
+        DISPERSION_FUNCTIONAL NON_LOCAL
+        &NON_LOCAL
+          TYPE DRSLL
+          CUTOFF 250
+          KERNEL_FILE_NAME /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/gw_p43_rpa_rirs_small_cell_full_kp/0243_nonlocal_vdw_blocked_grid/../0157_zero_point_thermal_expansion/vdw_kernel/vdw_r32768_k4096.dat
+        &END NON_LOCAL
+      &END VDW_POTENTIAL
+    &END XC
+  &END DFT
+  &PRINT
+    &FORCES ON
+    &END FORCES
+    &STRESS_TENSOR ON
+    &END STRESS_TENSOR
+  &END PRINT
+  &SUBSYS
+    &CELL
+      A     2.07150000     1.19598108     9.54533333
+      B    -2.07150000     1.19598108     9.54533333
+      C     0.00000000    -2.39196217     9.54533333
+    &END CELL
+    &COORD
+      Bi     -0.00000000    -0.00000000    11.47730880
+      Bi      0.00000000     0.00000000   -11.47730880
+      Se      0.00000000     0.00000000     0.00000000
+      Se     -0.00000000     0.00000000     6.06224120
+      Se      0.00000000    -0.00000000    -6.06224120
+    &END COORD
+    &KIND Bi
+      BASIS_SET TZV2P-MOLOPT-PBE-GTH-q5
+      POTENTIAL GTH-PBE-q5
+    &END KIND
+    &KIND Se
+      BASIS_SET TZV2P-MOLOPT-PBE-GTH-q6
+      POTENTIAL GTH-PBE-q6
+    &END KIND
+  &END SUBSYS
+&END FORCE_EVAL

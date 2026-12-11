@@ -1,0 +1,79 @@
+&GLOBAL
+  PROJECT sp
+  PRINT_LEVEL MEDIUM
+  RUN_TYPE ENERGY
+&END GLOBAL
+&FORCE_EVAL
+  &DFT
+    BASIS_SET_FILE_NAME BASIS_MOLOPT_UZH
+    POTENTIAL_FILE_NAME POTENTIAL_UZH
+    &KPOINTS
+      SCHEME MONKHORST-PACK 9 9 7
+      PARALLEL_GROUP_SIZE -1
+    &END KPOINTS
+    &MGRID
+      CUTOFF 600
+      REL_CUTOFF 60
+    &END MGRID
+    &QS
+      METHOD GPW
+      EPS_DEFAULT 1.0E-14
+    &END QS
+    &SCF
+      EPS_SCF 1.0E-07
+      MAX_SCF 300
+      &MIXING
+        METHOD BROYDEN_MIXING
+        ALPHA 0.2
+        BETA 0.5
+        NBUFFER 32
+      &END MIXING
+      &PRINT
+        &RESTART OFF
+        &END RESTART
+      &END PRINT
+    &END SCF
+    &XC
+      &XC_FUNCTIONAL
+        &GGA_X_OPTB88_VDW
+        &END GGA_X_OPTB88_VDW
+        &LDA_C_PW
+        &END LDA_C_PW
+      &END XC_FUNCTIONAL
+      &VDW_POTENTIAL
+        DISPERSION_FUNCTIONAL NON_LOCAL
+        &NON_LOCAL
+          TYPE DRSLL
+          CUTOFF 300
+          KERNEL_FILE_NAME /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/gw_p43_rpa_rirs_small_cell_full_kp/0243_nonlocal_vdw_blocked_grid/../0157_zero_point_thermal_expansion/vdw_kernel/vdw_r32768_k4096.dat
+        &END NON_LOCAL
+      &END VDW_POTENTIAL
+    &END XC
+  &END DFT
+  &PRINT
+    &FORCES ON
+    &END FORCES
+    &STRESS_TENSOR ON
+    &END STRESS_TENSOR
+  &END PRINT
+  &SUBSYS
+    &CELL
+      A     3.54320000     0.00000000     0.00000000
+      B    -1.77160000     3.06850121     0.00000000
+      C     0.00000000     0.00000000     5.03880000
+    &END CELL
+    &COORD
+      Pt      0.00000000     0.00000000     0.00000000
+      S       0.00000000     2.04566747     1.14380760
+      S       1.77160000     1.02283374    -1.14380760
+    &END COORD
+    &KIND Pt
+      BASIS_SET TZV2P-MOLOPT-PBE-GTH-q18
+      POTENTIAL GTH-PBE-q18
+    &END KIND
+    &KIND S
+      BASIS_SET TZV2P-MOLOPT-PBE-GTH-q6
+      POTENTIAL GTH-PBE-q6
+    &END KIND
+  &END SUBSYS
+&END FORCE_EVAL
