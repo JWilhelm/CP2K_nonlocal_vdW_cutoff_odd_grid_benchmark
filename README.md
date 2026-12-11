@@ -2,7 +2,7 @@
 
 Benchmark for the CP2K pull request that fixes the abort `G vector not found` (pw_grid_sort in `src/pw/pw_grids.F`) for nonlocal van der Waals functionals with `&NON_LOCAL` `CUTOFF` and 2 or more MPI ranks. Fix: `fix.patch`.
 
-Versions: current CP2K master 2751791e47 (module-independent build on Otus, PC2 Paderborn) and the same with `fix.patch`; `pw_grids.F` is unchanged up to the current master 670a4275eb.
+Versions: current CP2K master 2751791e47 (own build on Otus, PC2 Paderborn) and the same with `fix.patch`; `pw_grids.F` is unchanged up to the current master 670a4275eb.
 
 ## Ar scan (`ar_scan/`)
 
